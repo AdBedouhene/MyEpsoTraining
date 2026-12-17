@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-label="Points noirs et blancs">
+<title>Points noirs et blancs</title>
+<rect width="1000" height="460" fill="white"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#173252" font-size="24" font-weight="700">
+<text x="100" y="34">1</text>
+<g transform="translate(100 127)"><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="300" y="34">2</text>
+<g transform="translate(300 127)"><circle cx="-23.5" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="23.5" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/></g>
+<text x="500" y="34">3</text>
+<g transform="translate(500 127)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="700" y="34">4</text>
+<g transform="translate(700 127)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="white"/></g>
+<text x="900" y="34">5</text>
+<g transform="translate(900 127)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="100" y="445">A</text>
+<g transform="translate(100 333)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="300" y="445">B</text>
+<g transform="translate(300 333)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="500" y="445">C</text>
+<g transform="translate(500 333)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="700" y="445">D</text>
+<g transform="translate(700 333)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="0.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="black"/></g>
+<text x="900" y="445">E</text>
+<g transform="translate(900 333)"><circle cx="-47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="0.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="-47" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="47.0" cy="0" r="18" stroke="black" stroke-width="3.5" fill="black"/><circle cx="0.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="white"/><circle cx="47.0" cy="47" r="18" stroke="black" stroke-width="3.5" fill="white"/></g>
+</g></svg>

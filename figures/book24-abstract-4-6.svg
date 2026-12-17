@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title">
+  <title id="title">Book 24 matrix exercise</title>
+  <defs>
+    <g id="matrix">
+      <rect width="148" height="148" fill="#000"/>
+      <path d="M37 0v148m37-148v148m37-148v148M0 37h148M0 74h148M0 111h148" fill="none" stroke="#181818"/>
+    </g>
+    <g id="white-cell">
+      <rect x="3.5" y="3.5" width="30" height="30" fill="none" stroke="#fff"/>
+      <rect x="7" y="7" width="23" height="23" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="1000" height="460" fill="#fff"/>
+  <g fill="#173252" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">
+    <text x="100" y="34">1</text>
+    <text x="300" y="34">2</text>
+    <text x="500" y="34">3</text>
+    <text x="700" y="34">4</text>
+    <text x="900" y="34">5</text>
+    <text x="100" y="445">A</text>
+    <text x="300" y="445">B</text>
+    <text x="500" y="445">C</text>
+    <text x="700" y="445">D</text>
+    <text x="900" y="445">E</text>
+  </g>
+  <g id="matrix-1" transform="translate(26 53)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="37" y="0"/>
+    <use href="#white-cell" x="111" y="0"/>
+    <use href="#white-cell" x="74" y="37"/>
+    <use href="#white-cell" x="111" y="37"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="74" y="74"/>
+    <use href="#white-cell" x="0" y="111"/>
+    <use href="#white-cell" x="37" y="111"/>
+    <use href="#white-cell" x="111" y="111"/>
+  </g>
+  <g id="matrix-2" transform="translate(226 53)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="74" y="0"/>
+    <use href="#white-cell" x="111" y="37"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="74" y="74"/>
+    <use href="#white-cell" x="111" y="74"/>
+    <use href="#white-cell" x="0" y="111"/>
+    <use href="#white-cell" x="37" y="111"/>
+    <use href="#white-cell" x="74" y="111"/>
+  </g>
+  <g id="matrix-3" transform="translate(426 53)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="111" y="0"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="74" y="74"/>
+    <use href="#white-cell" x="111" y="74"/>
+    <use href="#white-cell" x="37" y="111"/>
+    <use href="#white-cell" x="74" y="111"/>
+    <use href="#white-cell" x="111" y="111"/>
+  </g>
+  <g id="matrix-4" transform="translate(626 53)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="74" y="0"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="74" y="74"/>
+    <use href="#white-cell" x="0" y="111"/>
+    <use href="#white-cell" x="37" y="111"/>
+    <use href="#white-cell" x="74" y="111"/>
+  </g>
+  <g id="matrix-5" transform="translate(826 53)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="37" y="0"/>
+    <use href="#white-cell" x="111" y="0"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="0" y="111"/>
+    <use href="#white-cell" x="37" y="111"/>
+  </g>
+  <g id="matrix-A" transform="translate(26 259)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="111" y="0"/>
+    <use href="#white-cell" x="0" y="37"/>
+    <use href="#white-cell" x="37" y="37"/>
+    <use href="#white-cell" x="74" y="37"/>
+    <use href="#white-cell" x="111" y="37"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="0" y="111"/>
+  </g>
+  <g id="matrix-B" transform="translate(226 259)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="37" y="0"/>
+    <use href="#white-cell" x="111" y="37"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="74" y="74"/>
+    <use href="#white-cell" x="111" y="111"/>
+  </g>
+  <g id="matrix-C" transform="translate(426 259)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="37" y="0"/>
+    <use href="#white-cell" x="111" y="0"/>
+    <use href="#white-cell" x="0" y="37"/>
+    <use href="#white-cell" x="37" y="111"/>
+    <use href="#white-cell" x="111" y="111"/>
+  </g>
+  <g id="matrix-D" transform="translate(626 259)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="0" y="0"/>
+    <use href="#white-cell" x="74" y="0"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="37" y="74"/>
+    <use href="#white-cell" x="74" y="74"/>
+    <use href="#white-cell" x="37" y="111"/>
+    <use href="#white-cell" x="74" y="111"/>
+  </g>
+  <g id="matrix-E" transform="translate(826 259)">
+    <use href="#matrix"/>
+    <use href="#white-cell" x="0" y="0"/>
+    <use href="#white-cell" x="74" y="0"/>
+    <use href="#white-cell" x="111" y="0"/>
+    <use href="#white-cell" x="0" y="74"/>
+    <use href="#white-cell" x="0" y="111"/>
+    <use href="#white-cell" x="111" y="111"/>
+  </g>
+</svg>

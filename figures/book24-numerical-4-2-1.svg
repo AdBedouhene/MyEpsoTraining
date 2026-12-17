@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670"><title>Parts des différents modes de transport dans les déplacements</title>
+<rect x="0" y="0.00" width="1000" height="670.00" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#173252">
+<text x="32" y="42" text-anchor="start" font-size="28" font-weight="700">Parts des différents modes de transport dans les déplacements</text>
+<text x="32" y="77" text-anchor="start" font-size="22" font-weight="400">2011 · En pourcentage</text>
+<rect x="32" y="100.00" width="21" height="21.00" fill="#edb240"/>
+<text x="63" y="119" text-anchor="start" font-size="22" font-weight="600">Voiture</text>
+<rect x="220" y="100.00" width="21" height="21.00" fill="#087864"/>
+<text x="251" y="119" text-anchor="start" font-size="22" font-weight="600">Moto</text>
+<rect x="390" y="100.00" width="21" height="21.00" fill="#173252"/>
+<text x="421" y="119" text-anchor="start" font-size="22" font-weight="600">Transports publics</text>
+<rect x="100" y="570.00" width="878" height="2.00" fill="#173252"/>
+<text x="89" y="577" text-anchor="end" font-size="19" font-weight="400">0 %</text>
+<rect x="100" y="530.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="537" text-anchor="end" font-size="19" font-weight="400">10 %</text>
+<rect x="100" y="490.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="497" text-anchor="end" font-size="19" font-weight="400">20 %</text>
+<rect x="100" y="450.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="457" text-anchor="end" font-size="19" font-weight="400">30 %</text>
+<rect x="100" y="410.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="417" text-anchor="end" font-size="19" font-weight="400">40 %</text>
+<rect x="100" y="370.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="377" text-anchor="end" font-size="19" font-weight="400">50 %</text>
+<rect x="100" y="330.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="337" text-anchor="end" font-size="19" font-weight="400">60 %</text>
+<rect x="100" y="290.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="297" text-anchor="end" font-size="19" font-weight="400">70 %</text>
+<rect x="100" y="250.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="257" text-anchor="end" font-size="19" font-weight="400">80 %</text>
+<rect x="100" y="210.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="217" text-anchor="end" font-size="19" font-weight="400">90 %</text>
+<rect x="100" y="170.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="177" text-anchor="end" font-size="19" font-weight="400">100 %</text>
+<rect x="156" y="530.00" width="108" height="40.00" fill="#173252"/>
+<rect x="156" y="490.00" width="108" height="40.00" fill="#087864"/>
+<rect x="156" y="170.00" width="108" height="320.00" fill="#edb240"/>
+<text x="210" y="610" text-anchor="middle" font-size="24" font-weight="700">Alou</text>
+<rect x="376" y="410.00" width="108" height="160.00" fill="#173252"/>
+<rect x="376" y="370.00" width="108" height="40.00" fill="#087864"/>
+<rect x="376" y="170.00" width="108" height="200.00" fill="#edb240"/>
+<text x="430" y="610" text-anchor="middle" font-size="24" font-weight="700">Bapi</text>
+<rect x="596" y="370.00" width="108" height="200.00" fill="#173252"/>
+<rect x="596" y="290.00" width="108" height="80.00" fill="#087864"/>
+<rect x="596" y="170.00" width="108" height="120.00" fill="#edb240"/>
+<text x="650" y="610" text-anchor="middle" font-size="24" font-weight="700">Curio</text>
+<rect x="816" y="250.00" width="108" height="320.00" fill="#173252"/>
+<rect x="816" y="210.00" width="108" height="40.00" fill="#087864"/>
+<rect x="816" y="170.00" width="108" height="40.00" fill="#edb240"/>
+<text x="870" y="610" text-anchor="middle" font-size="24" font-weight="700">Dado</text>
+</g></svg>

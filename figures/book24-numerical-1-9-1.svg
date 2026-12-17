@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670"><title>Diplômés de l’enseignement supérieur dans l’UE</title>
+<rect x="0" y="0.00" width="1000" height="670.00" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#173252">
+<text x="32" y="42" text-anchor="start" font-size="28" font-weight="700">Diplômés de l’enseignement supérieur dans l’UE</text>
+<text x="32" y="77" text-anchor="start" font-size="22" font-weight="400">2004 · Nombre de diplômés par sexe et par discipline</text>
+<rect x="32" y="100.00" width="21" height="21.00" fill="#173252"/>
+<text x="63" y="119" text-anchor="start" font-size="22" font-weight="600">Hommes</text>
+<rect x="235" y="100.00" width="21" height="21.00" fill="#087864"/>
+<text x="266" y="119" text-anchor="start" font-size="22" font-weight="600">Femmes</text>
+<rect x="100" y="537.00" width="878" height="2.00" fill="#173252"/>
+<text x="89" y="544.0" text-anchor="end" font-size="19" font-weight="400">0</text>
+<rect x="100" y="487.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="494.0" text-anchor="end" font-size="19" font-weight="400">50000</text>
+<rect x="100" y="437.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="444.0" text-anchor="end" font-size="19" font-weight="400">100000</text>
+<rect x="100" y="387.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="394.0" text-anchor="end" font-size="19" font-weight="400">150000</text>
+<rect x="100" y="337.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="344.0" text-anchor="end" font-size="19" font-weight="400">200000</text>
+<rect x="100" y="287.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="294.0" text-anchor="end" font-size="19" font-weight="400">250000</text>
+<rect x="100" y="237.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="244.0" text-anchor="end" font-size="19" font-weight="400">300000</text>
+<rect x="100" y="187.00" width="878" height="1.00" fill="#c9d6df"/>
+<text x="89" y="194.0" text-anchor="end" font-size="19" font-weight="400">350000</text>
+<rect x="126" y="422.48" width="70" height="114.53" fill="#173252"/>
+<text x="161" y="409" text-anchor="middle" font-size="21" font-weight="700">114 525</text>
+<rect x="220" y="281.04" width="70" height="255.96" fill="#087864"/>
+<text x="255" y="268" text-anchor="middle" font-size="21" font-weight="700">255 962</text>
+<text x="208" y="573" text-anchor="middle" font-size="21" font-weight="400">Sciences humaines</text>
+<text x="208" y="599" text-anchor="middle" font-size="21" font-weight="400">et arts</text>
+<rect x="346" y="463.62" width="70" height="73.38" fill="#173252"/>
+<text x="381" y="451" text-anchor="middle" font-size="21" font-weight="700">73 383</text>
+<rect x="440" y="426.24" width="70" height="110.76" fill="#087864"/>
+<text x="475" y="413" text-anchor="middle" font-size="21" font-weight="700">110 756</text>
+<text x="428" y="573" text-anchor="middle" font-size="21" font-weight="400">Droit</text>
+<text x="428" y="599" text-anchor="middle" font-size="21" font-weight="400"></text>
+<rect x="566" y="329.49" width="70" height="207.51" fill="#173252"/>
+<text x="601" y="316" text-anchor="middle" font-size="21" font-weight="700">207 509</text>
+<rect x="660" y="399.97" width="70" height="137.03" fill="#087864"/>
+<text x="695" y="387" text-anchor="middle" font-size="21" font-weight="700">137 034</text>
+<text x="648" y="573" text-anchor="middle" font-size="21" font-weight="400">Sciences, maths</text>
+<text x="648" y="599" text-anchor="middle" font-size="21" font-weight="400">et informatique</text>
+<rect x="786" y="207.56" width="70" height="329.44" fill="#173252"/>
+<text x="821" y="195" text-anchor="middle" font-size="21" font-weight="700">329 439</text>
+<rect x="880" y="435.19" width="70" height="101.81" fill="#087864"/>
+<text x="915" y="422" text-anchor="middle" font-size="21" font-weight="700">101 815</text>
+<text x="868" y="573" text-anchor="middle" font-size="21" font-weight="400">Ingénierie, fabrication</text>
+<text x="868" y="599" text-anchor="middle" font-size="21" font-weight="400">et construction</text>
+<text x="32" y="651" text-anchor="start" font-size="18" font-weight="400">Source · Eurostat</text>
+</g></svg>
