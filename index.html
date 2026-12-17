@@ -44,6 +44,21 @@ a{color:var(--teal)}a:focus-visible,textarea:focus-visible{outline:3px solid #cb
 .data-table td{white-space:nowrap;font-variant-numeric:tabular-nums}
 .data-table th{min-width:5rem}
 .data-table th:first-child{position:sticky;left:0;min-width:7rem;max-width:12rem;background:#edf3f4}
+#developer{margin-left:auto;border-color:#96aba7}
+.audit-list{padding:0;list-style:none}
+.audit-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.5rem 0}
+.audit-row button{flex:1 1 14rem;text-align:left;background:transparent;border:0;color:var(--teal);padding:.4rem 0}
+.audit-row small{display:block;color:#526878;font-weight:400}
+.audit-check{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;cursor:pointer}
+.audit-check input{width:1.15rem;height:1.15rem;accent-color:var(--teal);margin:0}
+.audit-check input:focus-visible{outline:3px solid #cb7b21;outline-offset:3px}
+.audit-status{font-size:.92rem;font-weight:600;color:#526878}
+.audit-status.right{color:#096759}.audit-status.wrong{color:#a63624}
+.audit-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.audit-nav span{margin-right:auto}
+.audit-options li{padding:.45rem;overflow-wrap:anywhere}
+.audit-options .key{background:#edf6f4;font-weight:600}
+@media(max-width:38rem){#developer{margin-left:0}.audit-row button{flex-basis:100%}.audit-row .audit-status{margin-right:auto}}
 </style>
 <header><div class="masthead"><strong>MyEpsoTraining <small>Book</small></strong><button id="language" type="button">English</button></div></header>
 <nav class="edition-bar" aria-labelledby="edition-label">
@@ -51,6 +66,7 @@ a{color:var(--teal)}a:focus-visible,textarea:focus-visible{outline:3px solid #cb
   <span class="edition-label" id="edition-label">Édition</span>
   <button type="button" data-edition="v1" aria-pressed="true">Book V1</button>
   <button type="button" data-edition="book24" aria-pressed="false">Book24</button>
+  <button type="button" id="developer" aria-pressed="false">Mode développeur</button>
  </div>
 </nav>
 <p id="warning" role="status"></p><main id="app"></main>
@@ -76,6 +92,8 @@ function readStorage(key){
 function loadEdition(key){
  const current={lang:"fr",progress:{},attempted:{},session:null,writtenHistory:[],...readStorage(storageKeys[key])};
  current.attempted??={};
+ current.verified??={};
+ for(const entry of current.writtenHistory)current.attempted[entry.id]??=true;
  if(current.timer==="custom")current.timer="standard";
  const saved=current.session;
  if(saved?.type==="written"){
@@ -138,7 +156,7 @@ function draw(){
     while(result.length<30&&groups.some(g=>g.length))for(const g of groups)if(g.length&&result.length<30)result.push(g.pop());
     return shuffle(result);
   }
-  if(mode==="sprint")return shuffle(all).sort((a,b)=>Number(!!state.progress[a.id])-Number(!!state.progress[b.id])).slice(0,size);
+  if(mode==="sprint")return shuffle(all).sort((a,b)=>Number(!!state.attempted[a.id])-Number(!!state.attempted[b.id])).slice(0,size);
   return shuffle(all).slice(0,mode==="mock"?30:size);
 }
 function duration(ids){
@@ -247,6 +265,8 @@ function finish(updateScreen=true){
  if(s.type==="written"){
    const submission={id:s.id,text:s.text,seconds:s.seconds,submittedAt:new Date().toISOString()};
    state.writtenHistory.unshift(submission);
+   state.attempted[s.id]=true;
+   delete state.progress[s.id];
    state.session={type:"written",id:s.id,status:"graded",submittedAt:submission.submittedAt};
  }else{
    for(const id of s.ids){
@@ -264,7 +284,7 @@ function openReport(q,graded,answer){
  const dialog=document.getElementById("report-dialog");
  const heading=t("Signalement","Question report")+" · "+q.id;
  const questionReference=reference(q);
- let context=questionReference+" · "+t("Corrigé","Solution")+" p. "+q.correction+" ("+q.id+")";
+ let context=questionReference+(q.correction?" · "+t("Corrigé","Solution")+" p. "+q.correction:"")+" ("+q.id+")";
  if(answered(q,answer))context+="\n"+t("Réponse choisie","Selected answer")+" — "+(Array.isArray(answer)?answer.map(letter).join(" / "):letter(answer));
  if(graded)context+="\n"+t("Réponse attendue","Expected answer")+" — "+expectedAnswer(q);
  dialog.innerHTML='<h2 id="report-title">'+t("Signaler cette question","Report this question")+'</h2><p>'+esc(questionReference)+'</p><label>'+t("Quel problème as-tu rencontré ?","What went wrong?")+'<textarea id="report-note" rows="4" maxlength="1500"></textarea></label><div class="actions">'+button("copy-report",t("Copier","Copy"))+'<a id="mail-report">'+t("Préparer un e-mail","Draft an email")+'</a>'+(navigator.share?button("share-report",t("Partager…","Share…")):"")+button("close-report",t("Fermer","Close"))+'</div><p role="status" id="report-status"></p>';
@@ -322,6 +342,115 @@ function exercise(){
  if(graded)content+='<div class="answer"><strong>'+ (correct(q,a)?t("Correct","Correct"):t("Réponse attendue","Correct answer"))+' · '+esc(expectedAnswer(q))+'</strong><br>'+esc(q.explanation||"")+(q.correction?' <small>'+t("Corrigé","Solution")+' · p. '+esc(q.correction)+'</small>':"")+'</div>';
  root.innerHTML='<div class="bar"><div><p class="eyebrow">'+esc(modeName(s.mode))+'</p><h1 tabindex="-1">'+(graded?t("Bilan","Results")+' · '+score+' / '+s.ids.length:t("Séance en cours","Current session"))+'</h1></div>'+(graded?button("home",t("Accueil","Home")):clockMarkup())+'</div><section class="panel"><div class="bar"><strong>Question '+(s.pos+1)+' / '+s.ids.length+'</strong>'+(!graded?button("pause",t("Pause","Pause")):"")+'</div><hr>'+content+'<div class="actions">'+button("prev",t("Précédente","Previous"),false,s.pos===0)+(s.pos<s.ids.length-1?button("next",t("Suivante","Next"),true):"")+'</div></section><div class="actions">'+(graded?"":button("submit",t("Remettre la séance","Submit session"),true))+button("restart",t("Recommencer","Restart"))+(graded?"":button("abandon",t("Abandonner","Abandon")))+'</div>';
 }
+let developer=false;
+function auditDefaults(){return {kind:"all",series:"all",status:"all",id:null,scroll:0}}
+let audit=auditDefaults();
+function auditStatus(q){
+ if(!state.attempted[q.id])return "todo";
+ return state.progress[q.id]||"done";
+}
+function auditLabels(){
+ return {all:t("Tous les statuts","All statuses"),todo:t("Non fait","Not done"),done:t("Fait","Done"),
+   right:t("Réponse correcte","Correct answer"),wrong:t("Réponse incorrecte","Incorrect answer"),
+   verified:t("Vérifié","Checked"),pending:t("À vérifier","Unchecked")};
+}
+function auditItems(){
+ const order=[...kinds,"written"];
+ return editions[edition].filter(q=>{
+   if(audit.kind!=="all"&&q.kind!==audit.kind)return false;
+   if(audit.series!=="all"&&(q.kind==="written"||String(q.series)!==audit.series))return false;
+   switch(audit.status){
+     case "all":return true;
+     case "done":return !!state.attempted[q.id];
+     case "verified":return !!state.verified[q.id];
+     case "pending":return !state.verified[q.id];
+     default:return auditStatus(q)===audit.status;
+   }
+ }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind)||a.series-b.series||a.number-b.number);
+}
+function auditCheck(q,field,checked){
+ const label=auditLabels()[field];
+ return '<label class="audit-check"><input type="checkbox" data-field="'+field+'" data-item="'+esc(q.id)+'" aria-label="'+esc(label+" · "+q.id)+'" '+(checked?"checked":"")+'>'+label+'</label>';
+}
+function auditBadge(q){
+ const status=auditStatus(q);
+ const skipped=status==="todo"&&state.progress[q.id]==="wrong";
+ return '<span class="audit-status '+status+'">'+auditLabels()[status]+(skipped?t(" · À réparer"," · To review"):"")+'</span>';
+}
+function auditName(q){return q.kind==="written"?writtenLabel(q):reference(q)}
+function auditList(){
+ const all=editions[edition],items=auditItems(),labels=auditLabels();
+ const available=[...kinds,"written"].filter(k=>all.some(q=>q.kind===k));
+ const series=[...new Set(all.filter(q=>q.kind!=="written"&&(audit.kind==="all"||q.kind===audit.kind)).map(q=>q.series))].sort((a,b)=>a-b);
+ const fields=select("audit-kind",t("Catégorie","Category"),opt("all",t("Toutes","All"),audit.kind)+available.map(k=>opt(k,title(k),audit.kind)).join(""))+
+   (series.length?select("audit-series",t("Série","Set"),opt("all",t("Toutes","All"),audit.series)+series.map(n=>opt(n,n,audit.series)).join("")):"")+
+   select("audit-status",t("Statut","Status"),Object.entries(labels).map(([v,label])=>opt(v,label,audit.status)).join(""));
+ const rows=items.map(q=>'<li class="audit-row"><button type="button" data-open="'+esc(q.id)+'">'+esc(auditName(q))+'<small>'+esc(q.id)+'</small></button>'+auditBadge(q)+auditCheck(q,"verified",state.verified[q.id])+'</li>').join("");
+ root.innerHTML='<h1 tabindex="-1">'+t("Mode développeur","Developer mode")+'</h1><p>'+t("Ouvre un exercice pour modifier son statut. La case « Vérifié » suit ta relecture indépendamment des résultats.","Open an exercise to change its status. The Checked box tracks your review separately from your results.")+'</p><section class="panel"><div class="fields">'+fields+'</div><p role="status">'+items.length+' / '+all.length+t(" exercices affichés · "," exercises shown · ")+all.filter(q=>state.verified[q.id]).length+t(" vérifiés"," checked")+'</p><ul class="audit-list">'+rows+'</ul></section>';
+}
+function auditDetail(q){
+ const items=audit.queue,pos=items.indexOf(q);
+ const nav='<div class="audit-nav">'+button("audit-back",t("Liste","List"))+'<span>'+(pos+1)+' / '+items.length+'</span>'+button("audit-prev",t("Précédent","Previous"),false,pos===0)+button("audit-next",t("Suivant","Next"),true,pos===items.length-1)+'</div>';
+ const choices=q.options?'<ol type="A" class="audit-options">'+q.options.map((v,i)=>'<li class="'+(i===q.key?'key':'')+'">'+esc(v)+'</li>').join("")+'</ol>':"";
+ const answer=q.kind==="written"?t("Proposition de corrigé","Model answer"):t("Réponse attendue","Correct answer")+" · "+expectedAnswer(q);
+ const source=q.correction?' · p. '+q.correction:"";
+ root.innerHTML=nav+'<h1 tabindex="-1">'+esc(auditName(q))+'</h1><p class="muted">'+esc(q.id)+'</p><section class="panel"><div id="audit-controls"></div><hr>'+questionMaterial(q)+choices+'<div class="answer"><strong>'+esc(answer+source)+'</strong><br>'+esc(q.explanation)+'</div><div class="actions">'+button("audit-report",t("Signaler cette question","Report this question"))+'</div></section>';
+ auditControls(q);
+}
+function auditControls(q){
+ const result=auditStatus(q);
+ document.getElementById("audit-controls").innerHTML=auditBadge(q)+'<div class="actions">'+
+   auditCheck(q,"done",state.attempted[q.id])+auditCheck(q,"right",result==="right")+auditCheck(q,"wrong",result==="wrong")+auditCheck(q,"verified",state.verified[q.id])+'</div>'+
+   (q.kind==="written"?'<small>'+t("Autoévaluation · Les copies restent dans l’historique.","Self-assessment · Submissions stay in your history.")+'</small>':"");
+}
+function changeAudit(el){
+ if(el.id.startsWith("audit-")){
+   audit[el.id.slice(6)]=el.value;
+   if(el.id==="audit-kind")audit.series="all";
+   auditList();document.getElementById(el.id).focus();return;
+ }
+ const {item:id,field}=el.dataset;
+ if(!id)return;
+ const q=byId.get(id);
+ if(field==="verified")state.verified[id]=el.checked;
+ else if(field==="done"){
+   state.attempted[id]=el.checked;
+   delete state.progress[id];
+ }else if(el.checked){
+   state.attempted[id]=true;
+   state.progress[id]=field;
+ }else delete state.progress[id];
+ save();
+ if(!audit.id){
+   auditList();
+   root.querySelector('[data-item="'+id+'"]')?.focus({preventScroll:true});
+ }else{
+   auditControls(q);
+   root.querySelector('[data-field="'+field+'"]').focus({preventScroll:true});
+ }
+}
+function navigateAudit(trigger){
+ const action=trigger.id;
+ if(action==="audit-report"){const q=byId.get(audit.id);openReport(q,q.kind!=="written");return}
+ if(action==="audit-back"){
+   const id=audit.id;
+   audit.id=null;auditList();window.scrollTo(0,audit.scroll);
+   root.querySelector('[data-open="'+id+'"]')?.focus({preventScroll:true});return;
+ }
+ // Keep the current review order when a status change would remove the open question.
+ if(trigger.dataset.open){audit.scroll=window.scrollY;audit.queue=auditItems();audit.id=trigger.dataset.open}
+ else if(action==="audit-prev"||action==="audit-next"){
+   const items=audit.queue,pos=items.indexOf(byId.get(audit.id));
+   audit.id=items[pos+(action==="audit-next"?1:-1)].id;
+ }else return;
+ auditDetail(byId.get(audit.id));window.scrollTo(0,0);
+ root.querySelector("h1").focus({preventScroll:true});
+}
+document.getElementById("developer").onclick=()=>{
+ if(expired(state.session))finish(false);
+ else if(state.session?.status==="active")pause(state.session);
+ save();developer=!developer;audit=auditDefaults();render(true);
+};
 function render(focusHeading=false){
  document.documentElement.lang=lang;
  const language=document.getElementById("language");
@@ -331,7 +460,13 @@ function render(focusHeading=false){
  for(const button of document.querySelectorAll("[data-edition]")){
    button.setAttribute("aria-pressed",String(button.dataset.edition===edition));
  }
- if(state.session)exercise();
+ const toggle=document.getElementById("developer");
+ toggle.textContent=developer?t("Retour à l’entraînement","Back to training"):t("Mode développeur","Developer mode");
+ toggle.setAttribute("aria-pressed",String(developer));
+ if(developer){
+   if(audit.id)auditDetail(byId.get(audit.id));else auditList();
+ }
+ else if(state.session)exercise();
  else overview();
  tick();
  if(focusHeading)root.querySelector("h1").focus();
@@ -367,8 +502,13 @@ document.querySelector(".edition-inner").onclick=e=>{
  else if(state.session?.status==="active")pause(state.session);
  save();
  edition=next;
+ audit=auditDefaults();
  state=states[edition];
  setup={...defaults,...state.setup};
+ if(developer&&state.session?.status==="active"){
+   if(expired(state.session))finish(false);
+   else{pause(state.session);store(storageKeys[edition],state)}
+ }
  saveSettings();render(true);
 };
 root.oninput=e=>{
@@ -388,6 +528,7 @@ root.oninput=e=>{
 };
 root.onchange=e=>{
  const el=e.target;
+ if(developer){changeAudit(el);return}
  if(!state.session){
    if(el.id==="minutes"||el.id==="written-minutes")return;
    if(el.id==="timer")state.timer=el.value;
@@ -415,6 +556,7 @@ root.onchange=e=>{
 };
 root.onclick=e=>{
  const trigger=e.target.closest("button");if(!trigger)return;
+ if(developer){navigateAudit(trigger);return}
  const action=trigger.id;
  const s=state.session;
  if(action==="prepare-written"){
@@ -466,9 +608,10 @@ root.onclick=e=>{
  save();render(true);
 };
 const previous=states.v1.session;
-if(previous?.status==="graded"&&previous.ids?.includes("abstract-4-8")){
+if(previous?.status==="graded"&&previous.ids?.includes("abstract-4-8")&&!previous.smileyReviewed){
  const ref="abstract-4-8";
  states.v1.progress[ref]=correct(byId.get(ref),previous.answers[ref])?"right":"wrong";
+ previous.smileyReviewed=true;
  store(storageKeys.v1,states.v1);
 }
 render();setInterval(tick,500);
